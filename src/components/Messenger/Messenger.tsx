@@ -1,27 +1,34 @@
 import { useRef, useState } from 'react'
 import { ArrowLeft, LogOut, MessagesSquare, Plus, Search, WifiOff } from 'lucide-react'
-import type { Credentials } from './api'
-import { useChats } from './useChats'
-import type { Chat } from './useChats'
-import { Avatar, clock, contactTitle } from './Contact'
-import { NewChat } from './NewChat'
-import { Conversation } from './Conversation'
+import type { Credentials } from '../../api'
+import { useChats } from '../../useChats'
+import type { Chat } from '../../useChats'
+import { Avatar, clock, contactTitle } from '../Contact/Contact'
+import { ContactInfo } from '../Contact/Contact.styles'
+import { Conversation } from '../Conversation/Conversation'
+import { NewChat } from '../NewChat/NewChat'
+import { Dialog, RoundButton } from '../shared.styles'
+import {
+  Account, AccountInfo, BackToList, ChatList, ChatMeta, ChatPane, ChatRow, ConfirmLogout,
+  CreateChatButton, EmptyList, Layout, ListHeader, LogoutActions, LogoutButton, OfflineBanner,
+  SearchField, Sidebar, StartScreen, UnreadCount,
+} from './Messenger.styles'
 
 function Logout({ onLogout }: { onLogout: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
   return (
     <>
-      <button className="icon" aria-label="Выйти" title="Выйти" onClick={() => ref.current?.showModal()}>
+      <LogoutButton aria-label="Выйти" title="Выйти" onClick={() => ref.current?.showModal()}>
         <LogOut size={20} />
-      </button>
-      <dialog className="dialog" ref={ref} aria-labelledby="logout-title">
+      </LogoutButton>
+      <Dialog ref={ref} aria-labelledby="logout-title">
         <h2 id="logout-title">Выйти из чата?</h2>
         <p>Переписка и черновики исчезнут из вкладки. Сообщения в MAX сохранятся.</p>
-        <div className="actions">
+        <LogoutActions>
           <button onClick={() => ref.current?.close()}>Отмена</button>
-          <button className="error" onClick={onLogout}>Выйти</button>
-        </div>
-      </dialog>
+          <ConfirmLogout onClick={onLogout}>Выйти</ConfirmLogout>
+        </LogoutActions>
+      </Dialog>
     </>
   )
 }
@@ -31,18 +38,18 @@ function ChatPreview({ chat }: { chat: Chat }) {
   return (
     <>
       <Avatar chat={chat} />
-      <div className="contact">
+      <ContactInfo>
         <strong>{contactTitle(chat)}</strong>
         <span>
           {chat.draft
             ? <><b>Черновик</b> {chat.draft}</>
             : <>{last?.outgoing && 'Вы: '}{last?.text ?? 'Нет сообщений'}</>}
         </span>
-      </div>
-      <div className="meta">
+      </ContactInfo>
+      <ChatMeta>
         {last && <time>{clock(last.time)}</time>}
-        {chat.unread > 0 && <span className="unread">{chat.unread}</span>}
-      </div>
+        {chat.unread > 0 && <UnreadCount>{chat.unread}</UnreadCount>}
+      </ChatMeta>
     </>
   )
 }
@@ -76,61 +83,61 @@ export function Messenger({ session, onLogout }: { session: Credentials; onLogou
   }
 
   return (
-    <main className={listOnly ? 'messenger list-only' : 'messenger'}>
+    <Layout>
       {inboxError && (
-        <div className="offline" role="status">
+        <OfflineBanner role="status">
           <WifiOff size={17} /> {inboxError} Повторяем подключение…
-        </div>
+        </OfflineBanner>
       )}
-      <aside className="sidebar">
-        <header className="list-head">
+      <Sidebar visibleOnMobile={listOnly}>
+        <ListHeader>
           <h1>Чаты</h1>
-          <button className="icon round" title="Новый чат" aria-label="Новый чат" onClick={startChat}>
+          <RoundButton title="Новый чат" aria-label="Новый чат" onClick={startChat}>
             <Plus />
-          </button>
-        </header>
+          </RoundButton>
+        </ListHeader>
         {chats.length > 0 && (
-          <div className="search">
+          <SearchField>
             <Search size={18} />
             <input type="search" value={search} placeholder="Найти" aria-label="Найти чат"
               onChange={event => setSearch(event.target.value)} />
-          </div>
+          </SearchField>
         )}
-        <nav className="chat-list" aria-label="Чаты">
+        <ChatList aria-label="Чаты">
           {filtered.map(chat => (
-            <button key={chat.id} className="row" aria-current={chat.id === active?.id}
+            <ChatRow key={chat.id} aria-current={chat.id === active?.id}
               onClick={() => open(chat.id, chat.phone)}>
               <ChatPreview chat={chat} />
-            </button>
+            </ChatRow>
           ))}
           {!filtered.length && (
-            <div className="empty-list">
+            <EmptyList>
               <MessagesSquare size={40} />
               <p>{chats.length ? 'Чаты не найдены' : 'Здесь появятся ваши чаты'}</p>
-              <button className="mobile help-link" onClick={startChat}>Создать чат</button>
-            </div>
+              <CreateChatButton onClick={startChat}>Создать чат</CreateChatButton>
+            </EmptyList>
           )}
-        </nav>
-        <footer className="account">
+        </ChatList>
+        <Account>
           <img src="/max.png" alt="" width="34" height="34" />
-          <div className="contact">
+          <AccountInfo>
             <strong>GREEN-API</strong>
             <span>Инстанс {session.idInstance}</span>
-          </div>
+          </AccountInfo>
           <Logout onLogout={onLogout} />
-        </footer>
-      </aside>
+        </Account>
+      </Sidebar>
 
-      <section className="wallpaper conversation">
+      <ChatPane visibleOnMobile={!listOnly}>
         {active ? (
           <Conversation chat={active} onBack={showList} onEdit={editDraft} onSend={send} />
         ) : (
-          <div className="start">
-            <button className="mobile back" onClick={showList}><ArrowLeft size={20} /> Чаты</button>
+          <StartScreen>
+            <BackToList onClick={showList}><ArrowLeft size={20} /> Чаты</BackToList>
             <NewChat key={String(listOnly)} session={session} chats={chats} onOpen={open} />
-          </div>
+          </StartScreen>
         )}
-      </section>
-    </main>
+      </ChatPane>
+    </Layout>
   )
 }

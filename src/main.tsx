@@ -1,11 +1,11 @@
 import { StrictMode, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { Global } from '@emotion/react'
 import type { Credentials } from './api'
-import { Login } from './Login'
-import { Messenger } from './Messenger'
+import { Login } from './components/Login/Login'
+import { Messenger } from './components/Messenger/Messenger'
+import { globalStyles } from './GlobalStyles'
 import '@fontsource-variable/inter'
-import './styles.css'
-import './chat.css'
 
 function App() {
   const [session, setSession] = useState<Credentials | null>(null)
@@ -17,6 +17,7 @@ function App() {
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
+    <Global styles={globalStyles} />
     <App />
   </StrictMode>,
 )

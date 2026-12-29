@@ -1,4 +1,6 @@
-import type { Chat } from './useChats'
+import { colors } from '../../styles/constants'
+import type { Chat } from '../../useChats'
+import { AvatarCircle } from './Contact.styles'
 
 /** MAX может скрыть номер отправителя. Тогда показываем имя или идентификатор чата. */
 export function contactTitle(chat: Chat) {
@@ -12,16 +14,14 @@ export function formatPhone(phone: string) {
     .replace(/^\+375(\d{2})(\d{3})(\d{2})(\d{2})$/, '+375 $1 $2-$3-$4')
 }
 
-const colors = ['#7a7be8', '#499eed', '#eb9066', '#47bba0', '#bb7cdb', '#eb7295']
-
-export function Avatar({ chat }: { chat: Chat }) {
+export function Avatar({ chat, inHeader }: { chat: Chat; inHeader?: boolean }) {
   const initials = chat.name.trim().split(/\s+/).slice(0, 2).map(word => word[0]).join('')
-  const color = colors[Number(chat.id.slice(-2)) % colors.length]
+  const color = colors.avatars[Number(chat.id.slice(-2)) % colors.avatars.length]
 
   return (
-    <span className="avatar" style={{ backgroundColor: color }} aria-hidden="true">
+    <AvatarCircle avatarColor={color} inHeader={inHeader} aria-hidden="true">
       {initials.toUpperCase() || (chat.phone || chat.id).slice(-2)}
-    </span>
+    </AvatarCircle>
   )
 }
 

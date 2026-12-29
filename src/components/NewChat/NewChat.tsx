@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import type { SubmitEvent } from 'react'
 import { MessageCirclePlus, Phone } from 'lucide-react'
-import { errorText, findChat } from './api'
-import type { Credentials } from './api'
-import type { Chat } from './useChats'
+import { errorText, findChat } from '../../api'
+import type { Credentials } from '../../api'
+import type { Chat } from '../../useChats'
+import { Field, Fields, PrimaryButton } from '../form.styles'
+import { ErrorMessage } from '../shared.styles'
+import { NewChatIcon, NewChatPanel } from './NewChat.styles'
 
 /** Для уже открытого диалога повторный поиск в MAX не нужен. */
 interface NewChatProps {
@@ -50,24 +53,24 @@ export function NewChat({ session, chats, onOpen }: NewChatProps) {
   }
 
   return (
-    <section className="panel new-chat">
-      <span className="new-icon"><MessageCirclePlus size={36} /></span>
+    <NewChatPanel>
+      <NewChatIcon><MessageCirclePlus size={36} /></NewChatIcon>
       <h2>Новый чат</h2>
       <p>Введите номер получателя в MAX</p>
-      <form className="fields" onSubmit={submit} onInput={() => setError('')}>
+      <Fields onSubmit={submit} onInput={() => setError('')}>
         <div>
           <label htmlFor="phone">Номер телефона</label>
-          <div className="field">
+          <Field>
             <Phone size={19} />
             <input id="phone" name="phone" type="tel" placeholder="+7 999 123-45-67"
               required autoComplete="off" readOnly={busy} />
-          </div>
+          </Field>
         </div>
-        {error && <p className="error" role="alert">{error}</p>}
-        <button className="primary" type="submit" disabled={busy}>
+        {error && <ErrorMessage role="alert">{error}</ErrorMessage>}
+        <PrimaryButton type="submit" disabled={busy}>
           {busy ? 'Ищем в MAX…' : 'Создать чат'}
-        </button>
-      </form>
-    </section>
+        </PrimaryButton>
+      </Fields>
+    </NewChatPanel>
   )
 }

@@ -1,7 +1,12 @@
 import { Fragment, useLayoutEffect, useRef } from 'react'
-import { ArrowLeft, ArrowUp, Check, LoaderCircle, MessageCircle } from 'lucide-react'
-import type { Chat } from './useChats'
-import { Avatar, clock, contactTitle, formatPhone } from './Contact'
+import { ArrowLeft, ArrowUp, Check, MessageCircle } from 'lucide-react'
+import type { Chat } from '../../useChats'
+import { Avatar, clock, contactTitle, formatPhone } from '../Contact/Contact'
+import { RoundButton } from '../shared.styles'
+import {
+  BackButton, Bubble, Composer, ComposerWrap, Day, EmptyChat, Header, HeaderContact,
+  History, SendError, Spinner, Stamp, Thread,
+} from './Conversation.styles'
 
 /** Обработчики работают только с открытым диалогом. */
 interface ConversationProps {
@@ -41,48 +46,48 @@ export function Conversation({ chat, onBack, onEdit, onSend }: ConversationProps
 
   return (
     <>
-      <header className="conversation-head">
-        <button className="icon mobile" aria-label="К чатам" onClick={onBack}><ArrowLeft /></button>
-        <Avatar chat={chat} />
-        <div className="contact">
+      <Header>
+        <BackButton aria-label="К чатам" onClick={onBack}><ArrowLeft /></BackButton>
+        <Avatar chat={chat} inHeader />
+        <HeaderContact>
           <strong>{contactTitle(chat)}</strong>
           <span>{chat.name && chat.phone ? formatPhone(chat.phone) : 'Личный чат'}</span>
-        </div>
-      </header>
+        </HeaderContact>
+      </Header>
 
-      <div className="history" role="log" aria-label="Переписка" ref={history}>
+      <History role="log" aria-label="Переписка" ref={history}>
         {chat.messages.length === 0 && (
-          <div className="empty-chat">
+          <EmptyChat>
             <MessageCircle size={38} />
             <strong>Сообщений пока нет</strong>
             <p>Напишите первое сообщение</p>
-          </div>
+          </EmptyChat>
         )}
-        <div className="thread">
+        <Thread>
           {chat.messages.map((message, index) => {
             const day = dayLabel(message.time)
             const showDay = !index || day !== dayLabel(chat.messages[index - 1].time)
             return (
               <Fragment key={message.id}>
-                {showDay && <span className="day">{day}</span>}
-                <div className={message.outgoing ? 'bubble outgoing' : 'bubble'}>
+                {showDay && <Day>{day}</Day>}
+                <Bubble outgoing={message.outgoing}>
                   <span>{message.text}</span>
-                  <span className="stamp">
+                  <Stamp>
                     <time dateTime={new Date(message.time).toISOString()}>{clock(message.time)}</time>
                     {message.outgoing && (
                       <Check size={15} aria-label="Принято GREEN-API" />
                     )}
-                  </span>
-                </div>
+                  </Stamp>
+                </Bubble>
               </Fragment>
             )
           })}
-        </div>
-      </div>
+        </Thread>
+      </History>
 
-      <div className="composer-wrap">
-        {chat.error && <p className="send-error error" role="alert">{chat.error}</p>}
-        <div className="composer">
+      <ComposerWrap>
+        {chat.error && <SendError role="alert">{chat.error}</SendError>}
+        <Composer>
           <textarea
             ref={editor}
             aria-label="Сообщение"
@@ -99,12 +104,12 @@ export function Conversation({ chat, onBack, onEdit, onSend }: ConversationProps
               }
             }}
           />
-          <button className="icon round" disabled={!chat.draft.trim() || chat.sending}
+          <RoundButton disabled={!chat.draft.trim() || chat.sending}
             aria-label="Отправить" onClick={submit}>
-            {chat.sending ? <LoaderCircle className="spinner" size={20} /> : <ArrowUp size={23} />}
-          </button>
-        </div>
-      </div>
+            {chat.sending ? <Spinner size={20} /> : <ArrowUp size={23} />}
+          </RoundButton>
+        </Composer>
+      </ComposerWrap>
     </>
   )
 }

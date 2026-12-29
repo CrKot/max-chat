@@ -1,21 +1,24 @@
 import { useRef, useState } from 'react'
 import type { SubmitEvent } from 'react'
 import { CircleHelp, Eye, EyeOff, Hash, KeyRound, X } from 'lucide-react'
-import { connect, errorText } from './api'
-import type { Credentials } from './api'
+import { connect, errorText } from '../../api'
+import type { Credentials } from '../../api'
+import { Field, Fields, Panel, PrimaryButton } from '../form.styles'
+import { Dialog, ErrorMessage, IconButton } from '../shared.styles'
+import { CloseButton, ConsoleLink, HelpButton, Landing, Logo } from './Login.styles'
 
 function LoginHelp() {
   const dialog = useRef<HTMLDialogElement>(null)
 
   return (
     <>
-      <button className="help-link" type="button" onClick={() => dialog.current?.showModal()}>
+      <HelpButton type="button" onClick={() => dialog.current?.showModal()}>
         <CircleHelp size={18} /> Где найти данные?
-      </button>
-      <dialog ref={dialog} className="dialog" aria-labelledby="help-title">
-        <button className="icon close" aria-label="Закрыть" onClick={() => dialog.current?.close()}>
+      </HelpButton>
+      <Dialog ref={dialog} aria-labelledby="help-title">
+        <CloseButton aria-label="Закрыть" onClick={() => dialog.current?.close()}>
           <X size={21} />
-        </button>
+        </CloseButton>
         <h2 id="help-title">Данные GREEN-API</h2>
         <ol>
           <li>Откройте личный кабинет GREEN-API и выберите отдельный инстанс MAX.</li>
@@ -23,10 +26,10 @@ function LoginHelp() {
           <li>Скопируйте <b>idInstance</b> и <b>apiTokenInstance</b> из карточки инстанса.</li>
         </ol>
         <p>Чат забирает уведомления из очереди инстанса. После выхода или перезагрузки страницы данные входа и переписка исчезнут из вкладки.</p>
-        <a className="primary" href="https://console.green-api.com/" target="_blank" rel="noreferrer">
+        <ConsoleLink href="https://console.green-api.com/" target="_blank" rel="noreferrer">
           Открыть GREEN-API
-        </a>
-      </dialog>
+        </ConsoleLink>
+      </Dialog>
     </>
   )
 }
@@ -62,39 +65,39 @@ export function Login({ onLogin }: { onLogin: (session: Credentials) => void }) 
   }
 
   return (
-    <main className="wallpaper landing">
-      <section className="panel login">
-        <img src="/max.png" alt="" width="76" height="76" />
+    <Landing>
+      <Panel>
+        <Logo src="/max.png" alt="" width="76" height="76" />
         <h1>Вход в MAX</h1>
         <p>Введите данные инстанса GREEN-API</p>
-        <form className="fields" onSubmit={submit} autoComplete="off" onInput={() => setError('')}>
+        <Fields onSubmit={submit} autoComplete="off" onInput={() => setError('')}>
           <div>
             <label htmlFor="instance">ID инстанса</label>
-            <div className="field">
+            <Field>
               <Hash size={20} />
               <input id="instance" name="idInstance" placeholder="idInstance" inputMode="numeric"
                 required readOnly={busy} spellCheck={false} />
-            </div>
+            </Field>
           </div>
           <div>
             <label htmlFor="token">Токен инстанса</label>
-            <div className="field">
+            <Field>
               <KeyRound size={20} />
               <input id="token" name="apiTokenInstance" placeholder="apiTokenInstance"
                 type={visible ? 'text' : 'password'} required readOnly={busy} spellCheck={false} />
-              <button type="button" className="icon" aria-label={visible ? 'Скрыть токен' : 'Показать токен'}
+              <IconButton type="button" aria-label={visible ? 'Скрыть токен' : 'Показать токен'}
                 onClick={() => setVisible(!visible)}>
                 {visible ? <EyeOff size={20} /> : <Eye size={20} />}
-              </button>
-            </div>
+              </IconButton>
+            </Field>
           </div>
-          {error && <p className="error" role="alert">{error}</p>}
-          <button type="submit" className="primary" disabled={busy}>
+          {error && <ErrorMessage role="alert">{error}</ErrorMessage>}
+          <PrimaryButton type="submit" disabled={busy}>
             {busy ? 'Проверяем данные…' : 'Войти'}
-          </button>
-        </form>
+          </PrimaryButton>
+        </Fields>
         <LoginHelp />
-      </section>
-    </main>
+      </Panel>
+    </Landing>
   )
 }
