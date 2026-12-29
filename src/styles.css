@@ -1,0 +1,156 @@
+:root {
+  font-family: 'Inter Variable', system-ui, sans-serif;
+  color: #141d2e;
+  --blue: #0878f8;
+  --muted: #647286;
+  --line: #e6ebf0;
+  --red: #c83043;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+body, h1, h2, p { margin: 0; }
+button, input, textarea { font: inherit; color: inherit; border: 0; padding: 0; background: none; }
+button, a { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:disabled { cursor: default; opacity: .58; }
+button, a { transition: background-color .15s, color .15s, transform .15s; }
+button:active:not(:disabled) { transform: scale(.98); }
+:focus-visible { outline: 3px solid #0968cd; outline-offset: 3px; }
+input, textarea { outline: none; min-width: 0; }
+input:focus-visible, textarea:focus-visible { outline: none; }
+::placeholder { color: #8a97a9; opacity: 1; }
+svg { flex-shrink: 0; stroke-width: 1.85; }
+h1 { font-size: 28px; line-height: 1.25; letter-spacing: -.8px; }
+h2 { font-size: 22px; line-height: 1.3; letter-spacing: -.55px; }
+
+.wallpaper {
+  background: linear-gradient(28deg, #97e3dd, #92ccf9 52%, #8abaff);
+  isolation: isolate;
+  position: relative;
+}
+
+.wallpaper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/space.svg') center / 360px repeat;
+  opacity: .32;
+  z-index: -1;
+}
+
+.landing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-height: 100dvh;
+  padding: 24px 16px;
+}
+
+.panel {
+  width: min(100%, 432px);
+  text-align: center;
+  background: linear-gradient(155deg, #f3faff, #fff 58%);
+  border: 1px solid #ffffffba;
+  border-radius: 30px;
+  padding: 38px 38px 30px;
+  box-shadow: 0 16px 52px #205da824, 0 2px 6px #245e8c0a;
+}
+
+.panel img { display: block; margin: 0 auto 21px; }
+.panel > p { line-height: 1.5; color: var(--muted); font-size: 15px; margin-top: 7px; }
+
+.fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  text-align: left;
+  margin-top: 30px;
+}
+
+.fields label { display: block; margin: 0 0 8px 2px; font-size: 14px; font-weight: 550; }
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  height: 52px;
+  padding: 0 6px 0 15px;
+  border: 1px solid #dce4ec;
+  background: #f7f9fc;
+  color: #8290a4;
+  border-radius: 14px;
+  transition: background-color .15s, border-color .15s, box-shadow .15s;
+}
+
+.field input { flex: 1; height: 100%; color: #171f2d; }
+.field:focus-within { border-color: var(--blue); background: white; box-shadow: 0 0 0 3px #0878f81a; }
+.field:focus-within > svg { color: var(--blue); }
+
+.icon {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.icon:hover { background: #849ab01a; color: #24344e; }
+
+.primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  margin-top: 6px;
+  border-radius: 14px;
+  background: var(--blue);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.primary:hover:not(:disabled) { background: #006de6; }
+.error { color: var(--red); font-size: 14px; line-height: 1.45; }
+.help-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 18px 0 -7px;
+  padding: 9px;
+  color: #066fe7;
+  font-size: 14px;
+  font-weight: 500;
+}
+.help-link:hover { color: #0053af; }
+
+.dialog {
+  width: min(420px, 100% - 32px);
+  padding: 30px;
+  text-align: left;
+  border: 0;
+  border-radius: 24px;
+  color: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.dialog::backdrop { background: #0c19384f; }
+.dialog .close { position: absolute; top: 16px; right: 16px; color: var(--muted); }
+.dialog h2 { margin-right: 28px; }
+.dialog ol { padding-left: 22px; }
+.dialog li { margin-bottom: 10px; }
+.dialog p { margin: 14px 0 22px; color: var(--muted); }
+
+@media (max-width: 480px), (max-height: 640px) {
+  .panel { padding: 28px 22px 22px; border-radius: 24px; }
+  .panel img { width: 64px; height: 64px; margin-bottom: 16px; }
+  .panel > p { font-size: 14px; }
+  .fields { margin-top: 24px; gap: 16px; }
+  .help-link { margin-top: 12px; }
+  h1 { font-size: 26px; }
+}
+
+@media (max-width: 370px) {
+  .panel { padding-inline: 16px; }
+  .panel > p { font-size: 13px; }
+}

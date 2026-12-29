@@ -1,0 +1,270 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="392" height="392" viewBox="0 0 392 392"
+     fill="none" stroke="#2687ed" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <path id="star" d="M0-9 2.8-3 9-2 4.5 2.5 5.6 9 0 6-5.7 9-4.5 2.5-9-2-2.8-3Z"/>
+    <path id="spark" d="M0-7Q.5-.5 4.5 0 1 .5 0 7-.5 1-4.5 0-1-.5 0-7Z"/>
+    <path id="flare" d="M0-10 3-5 8-7 6-1 11 2 5 4 5 10 0 7-5 10-5 4-11 2-6-1-8-7-3-5Z"/>
+    <circle id="dot" r="2.3"/>
+    <g id="planet">
+      <path d="M-19 1a19 19 0 1 1 38 0M-18 6a19 19 0 0 0 36 0"/>
+      <path d="M-19-4C-42-2-45 7 0 7S42-2 19-4M-19-1C-35 2-18 3 0 3S35 2 19-1"/>
+      <path d="M-13-7q3-6 10-7m4 .2h.5M-10 11q5 5 12 4"/>
+    </g>
+    <g id="moon">
+      <path d="M5-18A18 18 0 1 0 17 7C-1 13-9-9 5-18Z"/>
+      <path d="M-16-5a4 4 0 0 0 1 8m16 13q0-5 5-4"/>
+      <circle cx="-8" cy="7" r="2.4"/>
+      <circle cx="-8" cy="-9" r="1.4"/>
+      <use href="#spark" x="9" y="-6"/>
+    </g>
+    <g id="rocket">
+      <path d="M0-33Q16-18 9 12Q0 15-9 12-16-18 0-33Z"/>
+      <circle cy="-9" r="5.6"/>
+      <path d="M-2.5-9q0-2 2-2.4M-7.5-21Q0-18 7.5-21M-10 7Q0 10 10 7M-7 13v4q7 2 14 0v-4"/>
+      <path d="M-11-2Q-22 2-19 19l10-8M11-2Q22 2 19 19L9 11M-4 21q-4 7 4 17 9-12 4-17M0 22v6"/>
+    </g>
+    <g id="satellite">
+      <path d="M-12-9H-36V8h24m24-17h24V8H12M-28-9V8m8-17V8m40-17V8m8-17V8"/>
+      <rect x="-8" y="-12" width="16" height="24" rx="4"/>
+      <path d="M-8-4h-4V4h4m16-8h4V4H8M0-24v5m-8-3q8 11 16 0q1 10-8 10t-8-10ZM-3 7h6M-3-7h4"/>
+      <use href="#dot" y="-26"/>
+    </g>
+    <g id="saucer">
+      <path d="M-16-5a16 16 0 1 1 32 0q-16 4-32 0ZM-10-11q2-5 7-5"/>
+      <path d="M-16-9Q-29-7-29 1C-29 12 29 12 29 1Q29-6 16-9M-14 8q2 6 14 6t14-6"/>
+      <circle cx="-21" r="2"/>
+      <circle cx="-11" cy="2.5" r="2"/>
+      <circle cy="3" r="2"/>
+      <circle cx="11" cy="2.5" r="2"/>
+      <circle cx="21" r="2"/>
+      <path d="M-9 18l-3 6m12-5v7m9-8 3 6"/>
+    </g>
+    <g id="comet">
+      <path d="M-39 24C-25 7-12-7 7-14l-4 6C15-14 29-34 39-21c9 12-8 20-23 23l4-5C4 3-14 7-39 24Z"/>
+      <path d="M28-20q-6 1-7 6M-14 7 5-2"/>
+      <circle cx="33" cy="-16" r="2.5"/>
+      <circle cx="27" cy="-10" r="2"/>
+    </g>
+    <g id="rock">
+      <path d="M-10-3q5-10 17-5 10 7 0 15-12 6-17-2Q-13 1-10-3Z"/>
+      <circle cx="-5" cy="1" r="2.5"/>
+      <path d="M-2-9q1 6 7 4m4 10Q1 3 2 8"/>
+    </g>
+    <g id="chat">
+      <path d="M-18 17C-13 9-24 3-17-9-9-23 14-21 18-6 23 10 10 19-3 16-8 14-10 17-18 17Z"/>
+    </g>
+    <g id="wish">
+      <use href="#star" transform="rotate(14)"/>
+      <path d="M-6-8C-15-21-26-26-50-25-37-23-23-17-17-3c5 12 16 15 23 14"/>
+    </g>
+  </defs>
+
+  <use href="#planet" transform="translate(35 22) rotate(-23)"/>
+  <use href="#comet" transform="translate(102 34) rotate(-11) scale(.92)"/>
+  <use href="#moon" transform="translate(161 40) rotate(-9)"/>
+
+  <!-- Космонавт -->
+  <g transform="translate(222 31) rotate(21)">
+    <path d="M-20-9C-20-33 20-34 20-9S-20 15-20-9ZM-19-15q-8 1-4 12l4 1m38-13q8 1 4 12l-4 1"/>
+    <rect x="-15" y="-18" width="30" height="22" rx="10"/>
+    <path d="M-10-10q0-3 4-4M-5-7v2M5-7v2M-2-3q2 3 4 0M-11 6q-4 9 0 19H11q4-8 0-19"/>
+    <path d="M-12 16Q-24 12-21 5q-5-4-7 1-2 13 16 17m24-7Q24 12 21 5q5-4 7 1 2 13-16 17"/>
+    <rect x="-6" y="12" width="12" height="8" rx="2"/>
+    <path d="M-2 16h.1m3 0h1M-10 25q-2 8 4 8t4-8m4 0q-2 8 4 8t4-8"/>
+  </g>
+
+  <g transform="translate(279 17) rotate(10)">
+    <use href="#star" transform="scale(.75)"/>
+    <use href="#dot" x="35" y="-7"/>
+    <use href="#dot" x="-4" y="26"/>
+    <use href="#spark" x="19" y="37"/>
+    <use href="#dot" x="38" y="17"/>
+    <path d="M9-2 29-6M-2 11l-2 10m5 8 12 6m11-2 10-12m3-10-1-13"/>
+  </g>
+  <use href="#rocket" transform="translate(361 27) rotate(-39) scale(.85)"/>
+  <use href="#saucer" transform="translate(28 91) rotate(20) scale(.87)"/>
+
+  <!-- Полосатая планета -->
+  <g transform="translate(94 90) rotate(-19)">
+    <circle r="23"/>
+    <path d="M-22-6Q-10-16-4-7T11-8q5-6 9-4M-23 1q10-11 17-3t17 2q6-6 12-6M-21 9q13-9 21 0t22-3M-16 16q9-6 17 0t16-1M-17-15Q-10-21-3-15T13-19"/>
+  </g>
+  <g transform="translate(152 101) rotate(-11)">
+    <path d="M-21-3 22-16 9 19-2 7-10 14-11 4Z M-11 4 13-10-2 7M-10 14l4-10M-19 8l-10 6m17 6-19 10m22-6-5 4"/>
+  </g>
+  <use href="#wish" transform="translate(222 108) rotate(5) scale(.91)"/>
+  <use href="#satellite" transform="translate(278 95) rotate(-13)"/>
+  <g transform="translate(351 89) rotate(10)">
+    <use href="#chat"/>
+    <use href="#dot" x="-8" y="-1"/>
+    <use href="#dot" y="-1"/>
+    <use href="#dot" x="8" y="-1"/>
+  </g>
+
+  <use href="#rock" transform="translate(17 143) rotate(-35) scale(.65)"/>
+  <use href="#rock" transform="translate(42 146) rotate(25) scale(1.17)"/>
+  <use href="#rock" transform="translate(56 166) rotate(-24) scale(.6)"/>
+  <use href="#dot" x="29" y="163"/>
+  <use href="#dot" x="64" y="148"/>
+
+  <g transform="translate(102 151) rotate(-31)">
+    <use href="#star"/>
+    <path d="M-8-6C-45-3-23 15 12 6 35 0 25-8 12-6M-10-1q-12 3 2 4m15 0q15-2 5-4M-3-16q-14 1-17 10m23 22q14-1 17-10"/>
+  </g>
+  <use href="#planet" transform="translate(169 157) rotate(29) scale(.88)"/>
+  <g transform="translate(236 154) rotate(13)">
+    <path d="M0-24Q6-15 14-19 14-10 23-7 17 0 23 7 14 10 14 19 6 15 0 24-6 15-14 19-14 10-23 7-17 0-23-7-14-10-14-19-6-15 0-24Z"/>
+    <circle r="14"/>
+    <path d="M-8-2q2-4 4 0m8 0q2-4 4 0M-3 4q3 4 6 0"/>
+  </g>
+  <use href="#comet" transform="translate(303 148) rotate(-5) scale(.86)"/>
+  <g transform="translate(366 156) rotate(-16)">
+    <ellipse rx="21" ry="7"/>
+    <ellipse rx="21" ry="7" transform="rotate(60)"/>
+    <ellipse rx="21" ry="7" transform="rotate(120)"/>
+    <use href="#dot"/>
+  </g>
+
+  <!-- Кот в шлеме -->
+  <g transform="translate(33 219) rotate(-19)">
+    <circle r="26"/>
+    <circle r="21"/>
+    <path d="M-20 17q-7 4 1 9 19 10 38 0 8-5 1-9M-26-6q-7 1-4 11l5 2m51-13q7 1 4 11l-5 2"/>
+    <path d="M-14 15C-19 8-14 5-15-2L-13-12-6-6Q0-8 6-6L13-12 15-2C14 5 19 8 14 15M-7 3v1m14-1v1M-4 9q2 3 4 0 2 3 4 0M0 7v2"/>
+    <path d="M-18 5l7 2m-6 5 6-2m29-5-7 2m6 5-6-2M-6-14q3-2 8-2"/>
+  </g>
+  <g transform="translate(83 224)">
+    <use href="#dot"/>
+    <use href="#spark" x="16" y="-28"/>
+    <use href="#dot" x="42" y="-23"/>
+    <use href="#dot" x="50" y="4"/>
+    <use href="#star" transform="translate(24 15) rotate(8) scale(.76)"/>
+    <path d="M3-5 13-22m9-5 14 3m8 6 5 16m-4 9-12 5M16 10 5 3"/>
+  </g>
+  <g transform="translate(168 218) rotate(-15)">
+    <use href="#chat"/>
+    <path d="M-6-4v1m12-1v1M-8 3Q0 12 8 3"/>
+  </g>
+  <use href="#rocket" transform="translate(228 224) rotate(46)"/>
+
+  <!-- Земля -->
+  <g transform="translate(300 212) rotate(24)">
+    <circle r="22"/>
+    <path d="M-16-15q0 6 9 4t5 8q-8 1-5 7t-1 11q-5-2-7-11-7-1-7-7M15-16q-8-3-12 4-1 5 7 4 5 1 4 5 8 3 7-4M19 11q-12-3-10-7 0-7-7-1-4 7 2 10 5 2 5 7"/>
+  </g>
+  <use href="#wish" transform="translate(381 206) rotate(-46)"/>
+  <use href="#moon" transform="translate(20 285) rotate(32) scale(.84)"/>
+  <use href="#satellite" transform="translate(83 294) rotate(22) scale(.92)"/>
+  <g transform="translate(154 277) rotate(17)">
+    <use href="#flare"/>
+    <use href="#star" transform="translate(-19 20) rotate(-25) scale(.76)"/>
+    <use href="#spark" x="19" y="11"/>
+  </g>
+
+  <g transform="translate(210 299) rotate(-35)">
+    <ellipse rx="9" ry="4"/>
+    <path d="M-27 12C-38 4-24-11 1-10 25-9 20-2 17 0M27-12C38-4 24 11-1 10-25 9-20 2-17 0M-37 1q3-16 39-18M37-1Q34 15-2 17"/>
+  </g>
+  <use href="#rock" transform="translate(260 264) rotate(18) scale(.7)"/>
+  <use href="#rock" transform="translate(273 283) rotate(-34)"/>
+  <use href="#dot" x="289" y="267"/>
+  <use href="#saucer" transform="translate(340 278) rotate(-18)"/>
+
+  <g id="shuttle" transform="translate(28 345) rotate(24)">
+    <path d="M-6-16Q27-13 35 3q-6 12-41 16Z M-6-9h-10v20h10M-20-5q-5 1-10 5l4-1-12 5q9 3 18 1"/>
+    <path d="M4-13V16M-1-2v8M-10-22h-16M-14 19h-21"/>
+    <circle cx="19" cy="2" r="5"/>
+  </g>
+  <use href="#shuttle" x="392"/>
+  <use href="#wish" transform="translate(109 338) rotate(-21)"/>
+  <g transform="translate(153 349) rotate(-18)">
+    <circle r="22"/>
+    <circle cx="-7" cy="-9" r="6"/>
+    <circle cx="9" cy="2" r="4"/>
+    <circle cx="-8" cy="8" r="2.5"/>
+    <path d="M6-21q-2 12 11 7M-2 22q1-14 15-4M-21-4q7 4 1 11M-9-9q0-2 2-2"/>
+  </g>
+  <g transform="translate(204 350)">
+    <use href="#spark"/>
+    <use href="#dot" x="26" y="9"/>
+    <use href="#dot" x="41" y="-7"/>
+    <use href="#star" transform="translate(65 -12) rotate(18) scale(.8)"/>
+    <use href="#dot" x="70" y="13"/>
+    <use href="#spark" x="49" y="22"/>
+    <path d="M7 2 20 7m10-2 7-8m10-5 9-2m10 8 3 10m-4 7-10 4m-9-3-4-17"/>
+  </g>
+
+  <!-- Телескоп -->
+  <g transform="translate(322 337)">
+    <g transform="rotate(-27)">
+      <path d="M-13-7 21-10V10L-13 7ZM-13-4h-9v8h9m-9-10h-5V6h5M21-12h5V12h-5ZM-7-7V7M14-9V9"/>
+    </g>
+    <circle cy="13" r="4"/>
+    <path d="M-3 16l-12 17m18-17 12 17M0 17v13M-10 26h20"/>
+  </g>
+
+  <use href="#star" transform="translate(78 13) rotate(24) scale(.87)"/>
+  <use href="#spark" x="148" y="7"/>
+  <use href="#flare" transform="translate(186 8) rotate(-9) scale(.72)"/>
+  <use href="#dot" x="258" y="4"/>
+  <use href="#spark" x="373" y="6"/>
+  <use href="#star" transform="translate(54 58) rotate(-18)"/>
+  <use href="#dot" x="113" y="59"/>
+  <use href="#spark" x="137" y="72"/>
+  <use href="#flare" transform="translate(185 63) rotate(18) scale(.75)"/>
+  <use href="#spark" x="234" y="74"/>
+  <use href="#star" transform="translate(260 57) rotate(-14) scale(.79)"/>
+  <use href="#star" transform="translate(330 56) rotate(23)"/>
+  <use href="#spark" x="385" y="68"/>
+  <use href="#spark" x="63" y="106"/>
+  <use href="#dot" x="124" y="79"/>
+  <use href="#spark" x="188" y="111"/>
+  <use href="#star" transform="translate(204 136) rotate(12) scale(.8)"/>
+  <use href="#dot" x="250" y="121"/>
+  <use href="#spark" x="273" y="134"/>
+  <use href="#flare" transform="translate(320 113) rotate(-12) scale(.85)"/>
+  <use href="#spark" x="351" y="121"/>
+  <use href="#star" transform="translate(386 130) rotate(10) scale(.77)"/>
+  <use href="#star" transform="translate(76 126) rotate(-13) scale(.77)"/>
+  <use href="#spark" x="155" y="127"/>
+  <use href="#spark" x="13" y="177"/>
+  <use href="#star" transform="translate(73 180) rotate(19)"/>
+  <use href="#spark" x="135" y="176"/>
+  <use href="#dot" x="174" y="187"/>
+  <use href="#star" transform="translate(205 193) rotate(-13) scale(.85)"/>
+  <use href="#spark" x="265" y="184"/>
+  <use href="#star" transform="translate(331 175) rotate(24) scale(.85)"/>
+  <use href="#spark" x="381" y="186"/>
+  <use href="#spark" x="66" y="241"/>
+  <use href="#star" transform="translate(123 261) rotate(-10) scale(.89)"/>
+  <use href="#spark" x="146" y="241"/>
+  <use href="#dot" x="176" y="257"/>
+  <use href="#spark" x="229" y="264"/>
+  <use href="#star" transform="translate(268 237) rotate(-20) scale(.76)"/>
+  <use href="#spark" x="309" y="249"/>
+  <use href="#flare" transform="translate(379 246) rotate(-7) scale(.9)"/>
+  <use href="#star" transform="translate(43 267) rotate(-18) scale(.8)"/>
+  <use href="#spark" x="53" y="308"/>
+  <use href="#spark" x="122" y="321"/>
+  <use href="#dot" x="152" y="315"/>
+  <use href="#spark" x="182" y="333"/>
+  <use href="#star" transform="translate(253 315) rotate(17) scale(.94)"/>
+  <use href="#spark" x="291" y="309"/>
+  <use href="#dot" x="291" y="357"/>
+  <use href="#dot" x="328" y="312"/>
+  <use href="#dot" x="215" y="327"/>
+  <use href="#dot" x="348" y="193"/>
+  <use href="#dot" x="75" y="211"/>
+  <use href="#dot" x="24" y="56"/>
+  <use href="#spark" x="374" y="307"/>
+  <use href="#star" transform="translate(367 353) rotate(-20)"/>
+  <use href="#spark" x="380" y="380"/>
+  <use href="#dot" x="12" y="378"/>
+  <use href="#spark" x="74" y="362"/>
+  <use href="#flare" transform="translate(103 375) rotate(17) scale(.81)"/>
+  <use href="#dot" x="135" y="382"/>
+  <use href="#spark" x="180" y="377"/>
+  <use href="#star" transform="translate(219 381) rotate(13) scale(.85)"/>
+  <use href="#spark" x="284" y="381"/>
+  <use href="#star" transform="translate(347 375) rotate(-15) scale(.85)"/>
+</svg>
